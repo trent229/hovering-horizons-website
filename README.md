@@ -1,0 +1,3 @@
+# Hovering Horizons LLC website
+
+Static HTML, CSS and JavaScript. No build command, runtime packages, analytics or server-side data collection. Cloudflare Pages: framework None; production branch main; output repository root. The quote-preparation tool creates a local text summary only. The hero image is AI-generated illustrative imagery, not a client property. The site is set to noindex during review; remove the robots meta tag and corresponding header after the owner approves the business contact information and domain launch. Preserve existing DNS and email records when connecting the domain. No protected client data or secrets should be committed to this repository.
