@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="hh.svg"><meta name="robots" content="noindex,nofollow">
+<title>Zoey | AI phone answering demo · Hovering Horizons</title>
+<meta name="description" content="See how Zoey takes a message while you're on a job. Choose a sample call and review the callback details.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#122b3c;color:white;font:17px/1.55 system-ui,sans-serif}
+header{background:white;color:#122b3c}nav,main,footer{width:min(1140px,90%);margin:auto}
+nav,nav a,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}nav{padding:17px 0;font-size:15px}a{color:inherit;text-underline-offset:4px}nav a:first-child{text-decoration:none;font-weight:800;font-size:18px}
+main{display:grid;grid-template-columns:1fr 1.03fr;gap:7%;align-items:center;padding:7vh 0}
+h1{font-size:clamp(46px,5vw,76px);line-height:1.04;letter-spacing:-.055em;margin:22px 0}span,small{color:#f2c781}small,label{font:bold 12px system-ui;letter-spacing:.12em;text-transform:uppercase}
+p{color:#d8e4eb;max-width:42ch}section{min-width:0}
+.cta,select{display:inline-block;font:700 16px system-ui;padding:15px 20px;border-radius:8px;background:#f2c781;color:#122b3c;text-decoration:none;margin:12px 0}
+.cta:hover{background:white}article{background:white;color:#122b3c;padding:clamp(18px,3vw,36px);border-radius:18px;box-shadow:0 25px 60px #061b2955}
+select{width:100%;background:#fff;border:1px solid #a5b5bd;padding:12px;margin:10px 0}
+article p{color:#203e50;background:#edf3f5;border-radius:14px 14px 14px 2px;padding:12px 16px;font-size:16px;margin:12px 9% 12px 0}
+article p:nth-child(even){background:#203e50;color:white;margin:12px 0 12px 9%;border-radius:14px 14px 2px}
+b{display:block;font-size:13px;margin-bottom:3px}aside{background:#faf4e8;border-left:4px solid #d89e47;padding:14px;font-size:16px}
+footer{border-top:1px solid #ffffff42;padding:22px 0;font-size:14px;flex-wrap:wrap;color:#d8e4eb}
+@media(max-width:800px){main{display:block;padding:32px 0}article{margin-top:20px}nav a:first-child{font-size:15px}nav{font-size:13px}h1{font-size:42px}}
+</style></head>
+<body><header><nav><a href="./"><img src="hh.svg" width="42" alt="">Hovering Horizons</a><a href="./#services">Inspections</a></nav></header>
+<main><section><small>Zoey &nbsp; / &nbsp; AI phone answering</small>
+<h1>On a job? <span>Zoey can take the call.</span></h1>
+<p>When you can’t pick up, Zoey asks who’s calling, what they need and how to reach them. You decide when to call back.</p>
+<p>Choose a sample call to see the message you’d get. These are scripted examples with fictional details.</p>
+<a class="cta" href="mailto:trent@hoveringhorizons.online?subject=Zoey%20demo%20request">Request a live demo →</a>
+</section>
+<article><label for="scenario">Sample call</label>
+<select id="scenario"><option>Roof repair estimate</option><option>Urgent plumbing request</option><option>Appointment change</option></select>
+<div aria-live="polite" id="call"></div><noscript>Enable JavaScript to view sample calls.</noscript>
+</article></main>
+<footer>Trinity Ison · Hovering Horizons L.L.C. · Bastrop, TX<a href="mailto:trent@hoveringhorizons.online">trent@hoveringhorizons.online</a></footer>
+<script>
+const examples=[
+["Could someone quote a repair for missing shingles in Bastrop?","Alex, 512-555-0142. After three works best.","Alex · 512-555-0142 · After 3 pm","Bastrop roof repair estimate for missing shingles."],
+["A pipe burst at my shop in Austin. The water is off. Can someone come today?","Sam at 512-555-0166. Please call right away.","Sam · 512-555-0166 · Urgent","Austin shop, burst pipe. Water shut off. Call now to discuss availability today."],
+["Can I move my Tuesday inspection to Friday morning?","Jordan, 512-555-0189. Anytime today.","Jordan · 512-555-0189 · Today","Confirm whether Tuesday’s inspection can move to Friday morning. Change pending."]];
+const menu=document.querySelector('select');
+function render(){
+const [need,answer,who,note]=examples[menu.selectedIndex];
+document.querySelector('#call').innerHTML='<p><b>Zoey</b>Hi, I’m Zoey, the AI assistant. How can I help?</p><p><b>Caller</b>'+need+'</p><p><b>Zoey</b>May I have your name, callback number and a good time to reach you?</p><p><b>Caller</b>'+answer+'</p><aside><b>Callback message</b><strong>'+who+'</strong><br>'+note+'</aside>'}
+menu.onchange=render;render()
+</script></body></html>
